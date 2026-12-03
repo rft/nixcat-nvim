@@ -4,7 +4,7 @@ if not nixcats_utils.enableForCategory 'obsidian' then
   return {}
 end
 
-local default_vaults = { personal = '~/notes/obsidian' }
+local default_vaults = { personal = '~/notes/obsidian/coffeetree' }
 local configured_vaults = nixcats_utils.getCatOrDefault({ 'obsidian', 'vaults' }, default_vaults)
 
 local normalized_vaults = {}
@@ -46,7 +46,6 @@ return {
     ft = 'markdown',
     dependencies = {
       'nvim-lua/plenary.nvim',
-      'hrsh7th/nvim-cmp',
     },
     cmd = { 'Obsidian' },
     keys = {
@@ -67,7 +66,7 @@ return {
       },
       {
         '<leader>moq',
-        '<cmd>Obsidian quick-switch<cr>',
+        '<cmd>Obsidian quick_switch<cr>',
         desc = '[M]notes [O]bsidian [q]uick switch',
       },
       {
@@ -98,37 +97,66 @@ return {
       },
       {
         '<leader>moL',
-        '<cmd>Obsidian link-new<cr>',
+        '<cmd>Obsidian link_new<cr>',
         mode = 'v',
         desc = '[M]notes [O]bsidian [L]ink new note',
       },
+      {
+        '<leader>mog',
+        function()
+          require('notes.git_sync').sync_now()
+        end,
+        desc = '[M]notes [O]bsidian [g]it sync now',
+      },
     },
+    -- Completion comes from the plugin's built-in obsidian-ls LSP server, which
+    -- nvim-cmp picks up through its nvim_lsp source; no cmp-specific setup needed.
     opts = {
       workspaces = workspaces,
+      legacy_commands = false,
+      -- Without this, obsidian.nvim auto-picks mini.pick; match the rest of the config.
+      picker = {
+        name = 'snacks.picker',
+      },
+      -- Folder names match the Obsidian app's vault layout.
       daily_notes = {
-        folder = 'daily',
+        folder = 'Journal',
+        workdays_only = false,
       },
-      completion = {
-        nvim_cmp = true,
+      templates = {
+        folder = 'Templates',
       },
+      attachments = {
+        folder = 'Assets',
+      },
+      -- Don't write frontmatter on save. Otherwise every saved note gains
+      -- `id:`/`aliases: []` (noisy git diffs), and new daily notes open with a
+      -- YAML block above the cursor that is easy to type into by mistake.
+      -- Existing frontmatter is still read for tags and aliases.
+      frontmatter = {
+        enabled = false,
+      },
+      -- Use the title as the filename ("My Note" -> My Note.md) like the Obsidian
+      -- app does, instead of the default random zettel ID.
+      note_id_func = function(title)
+        if title and title ~= '' then
+          return title
+        end
+        return require('obsidian.builtin').zettel_id()
+      end,
       -- Disable obsidian UI — markview.nvim already handles markdown rendering
       -- and sets conceallevel=3 which conflicts with obsidian's expectation of 1-2
       ui = {
         enable = false,
       },
-      legacy_commands = false,
       new_notes_location = 'current_dir',
-      wiki_link_func = function(opts)
-        if opts.label ~= opts.path then
-          return string.format('[[%s|%s]]', opts.path, opts.label)
-        else
-          return string.format('[[%s]]', opts.path)
-        end
-      end,
     },
     config = function(_, opts)
       ensure_vault_dirs()
       require('obsidian').setup(opts)
+      -- Vaults that are git repos: pull on open, commit/pull/push after saves
+      -- and on exit (same as the obsidian-git plugin in the Obsidian app).
+      require('notes.git_sync').setup { vaults = vim.tbl_values(normalized_vaults) }
     end,
   },
 }

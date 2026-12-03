@@ -615,8 +615,8 @@ Rust debugging uses `lldb-dap` (from the `lldb` runtime dependency) configured d
 ### obsidian.nvim
 - **Plugin**: `obsidian-nvim/obsidian.nvim`
 - **Purpose**: Work with Obsidian vaults inside Neovim — wiki links, daily notes, backlinks, tags, and search.
-- **Config**: `lua/plugins/obsidian/init.lua`
-- **Keybinds**: `<leader>mon` (new note), `<leader>moo` (open in Obsidian app), `<leader>mos` (search), `<leader>moq` (quick switch), `<leader>mob` (backlinks), `<leader>mot` (tags), `<leader>mod` (daily note), `<leader>moy` (yesterday's note), `<leader>mol` (link selection, visual), `<leader>moL` (link to new note, visual).
+- **Config**: `lua/plugins/obsidian/init.lua`; git sync for vaults that are git repos in `lua/notes/git_sync.lua` (pull on open, commit/pull/push a minute after saving and on exit)
+- **Keybinds**: `<leader>mon` (new note), `<leader>moo` (open in Obsidian app), `<leader>mos` (search), `<leader>moq` (quick switch), `<leader>mob` (backlinks), `<leader>mot` (tags), `<leader>mod` (daily note), `<leader>moy` (yesterday's note), `<leader>mol` (link selection, visual), `<leader>moL` (link to new note, visual), `<leader>mog` (git sync now).
 - **Category**: Requires `obsidian`.
 - **Features**: Multiple vault support via Nix config, daily notes, wiki-link completion via nvim-cmp, vault directory auto-creation.
 

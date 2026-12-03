@@ -294,7 +294,7 @@ categories = {
     enabled = true;
     defaultVault = "personal";
     vaults = {
-      personal = "~/notes/obsidian";
+      personal = "~/notes/obsidian/coffeetree";
     };
   };
 
