@@ -500,6 +500,44 @@ Source: `lua/plugins/dbee.lua`
 
 ---
 
+## Email (himalaya.nvim)
+
+Source: `lua/plugins/tools/himalaya.lua`
+
+| Mode | Key | Action | Description |
+|------|-----|--------|-------------|
+| n | `SPC om` | toggle | Open mail; from another window jump back into it; from inside it close it |
+| n | `SPC oM` | HimalayaWrite | Compose a new email |
+
+Inside the mail panes (buffer-local, `g?` lists them):
+
+| Pane | Key | Action |
+|------|-----|--------|
+| list | `<CR>` | Open email |
+| list | `]f` / `[f` | Next / previous folder |
+| list | `]]` / `[[` | Next / previous page |
+| list | `gF` / `gA` | Folder / account picker |
+| list | `R` | Reload |
+| list | `g/` | Search |
+| list | `c` / `gw` | Compose |
+| list + email | `r` | Reply |
+| list + email | `gf` | Forward |
+| list + email | `d` / `gD` | Delete |
+| list + email | `m` / `gM` | Move |
+| list + email | `gC` | Copy |
+| list + email | `ga` | Download attachments |
+| list + email | `g+` / `g-` | Add / remove flag |
+| list + email | `gq` (email also `q`) | Close |
+| composer | `<Tab>` / `<S-Tab>` | Next / previous field |
+| composer | `<C-s>` / `<C-d>` | Send / save draft |
+| composer | `<Esc>` | Cancel |
+
+`gr` (reply) and `gFa`/`gFr` (flags) are remapped from the plugin defaults:
+they are prefixes of Neovim's built-in `gr*` LSP maps and extensions of `gF`,
+so each would wait out `timeoutlen`.
+
+---
+
 ## REPL (vim-slime)
 
 Source: `lua/plugins/tools/slime.lua`

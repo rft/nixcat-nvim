@@ -31,6 +31,22 @@
         "type": "github"
       }
     },
+    "plugins-himalaya": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793008707,
+        "narHash": "sha256-hMGa9iTEvODyOEj9gwa082oTTEPpuCps5OK7oNsy2sM=",
+        "owner": "knownasnaffy",
+        "repo": "himalaya.nvim",
+        "rev": "81a283beba8d628b9977d82270d0110bc743a6ca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "knownasnaffy",
+        "repo": "himalaya.nvim",
+        "type": "github"
+      }
+    },
     "plugins-indent-rainbowline": {
       "flake": false,
       "locked": {
@@ -99,6 +115,7 @@
       "inputs": {
         "nixCats": "nixCats",
         "nixpkgs": "nixpkgs",
+        "plugins-himalaya": "plugins-himalaya",
         "plugins-indent-rainbowline": "plugins-indent-rainbowline",
         "plugins-myeyeshurt": "plugins-myeyeshurt",
         "plugins-neojjit": "plugins-neojjit",

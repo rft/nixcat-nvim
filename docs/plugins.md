@@ -633,6 +633,18 @@ Rust debugging uses `lldb-dap` (from the `lldb` runtime dependency) configured d
 
 ---
 
+## Email
+
+### himalaya.nvim
+- **Plugin**: `knownasnaffy/himalaya.nvim`
+- **Purpose**: Email client (folder sidebar, envelope list, reader, composer) on top of the himalaya CLI.
+- **Config**: `lua/plugins/tools/himalaya.lua`
+- **Keybinds**: `<leader>om` (toggle mail: open, jump back in, or close), `<leader>oM` (compose); pane keys are listed in [keybinds.md](keybinds.md#email-himalayanvim).
+- **Category**: Requires `himalaya`.
+- **Notes**: Fetched as the `plugins-himalaya` flake input, with `nui.nvim`. Needs the himalaya CLI **v2.1+** on `PATH` with a v2-format config; it is not bundled because the pinned nixpkgs only has 2.0.0. The plugin ships a template `lazy.lua` declaring `yourusername/himalaya.nvim`, which the spec disables so lazy.nvim does not report it as missing.
+
+---
+
 ## Terminal and Scratch
 
 Terminal and scratch functionality is provided by **snacks.nvim** (see [Core / Framework](#core--framework) section above).

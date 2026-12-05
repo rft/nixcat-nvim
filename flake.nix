@@ -32,6 +32,10 @@
       url = "github:TheGLander/indent-rainbowline.nvim";
       flake = false;
     };
+    plugins-himalaya = {
+      url = "github:knownasnaffy/himalaya.nvim";
+      flake = false;
+    };
   };
 
   outputs =
@@ -196,6 +200,12 @@
             orgmode = [
               orgmode
             ];
+            # Email client. Needs the himalaya CLI v2.1+ on PATH; it is not
+            # bundled because the pinned nixpkgs only has 2.0.0.
+            himalaya = [
+              nui-nvim
+              pkgs.neovimPlugins.himalaya
+            ];
           };
         };
 
@@ -244,6 +254,8 @@
                 enabled = true;
                 orgDir = "~/notes/org";
               };
+
+              himalaya = true;
 
               have_nerd_font = true;
             };

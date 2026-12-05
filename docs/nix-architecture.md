@@ -232,6 +232,7 @@ The category names serve as feature flags. The current categories are:
 | `kickstart-gitsigns` | Lua-side flag only: enables gitsigns |
 | `obsidian` | Obsidian note-taking plugin |
 | `orgmode` | Orgmode note-taking plugin |
+| `himalaya` | himalaya.nvim email client and `nui.nvim` (CLI not bundled) |
 
 The "Lua-side flag only" categories need no extra Nix packages, so they
 have no entry in `categoryDefinitions`. Their value is still passed to Lua
