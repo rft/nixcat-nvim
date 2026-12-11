@@ -18,6 +18,10 @@ return {
       -- Maximum allowed repetitions
       max_count = 3,
       restriction_mode = 'block',
+      -- hardtime clears vim.o.mouse by default; without mouse reporting the
+      -- terminal turns the scroll wheel into arrow keys, so scrolling only
+      -- moved the cursor instead of the view.
+      disable_mouse = false,
       -- Allow mouse actions
       allow_different_key = true,
       disabled_keys = {

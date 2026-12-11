@@ -8,6 +8,7 @@
 -- `nixCats` global for passing info from nix to lua (see :help nixCats).
 require 'core.keymaps'
 require 'core.options'
+require 'core.mousescroll'
 
 -- NOTE: nixCats: we asked nix if we have a nerd font instead of setting it here,
 -- because nix is more likely to know if we have one or not.
