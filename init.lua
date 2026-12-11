@@ -10,6 +10,9 @@ require 'core.keymaps'
 require 'core.options'
 require 'core.mousescroll'
 
+-- Org-mode style table editing (<Tab> realigns, cell/row navigation) in markdown
+require('notes.md_table').setup()
+
 -- NOTE: nixCats: we asked nix if we have a nerd font instead of setting it here,
 -- because nix is more likely to know if we have one or not.
 vim.g.have_nerd_font = nixCats 'have_nerd_font'

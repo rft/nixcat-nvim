@@ -22,7 +22,8 @@ return {
           return ''
         end
 
-        local fallback = vim.api.nvim_replace_termcodes('<Tab>', true, true, true)
+        -- With no suggestion showing, <Tab> in a markdown table jumps to the next cell
+        local fallback = require('notes.md_table').tab_fallback()
         return vim.fn['copilot#Accept'](fallback)
       end, {
         expr = true,

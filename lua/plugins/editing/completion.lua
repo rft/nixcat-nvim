@@ -49,15 +49,20 @@ return {
           ['<C-Space>'] = cmp.mapping.complete {},
 
           -- <C-l> moves to the right of each snippet expansion location,
-          -- <C-h> moves backwards.
-          ['<C-l>'] = cmp.mapping(function()
+          -- <C-h> moves backwards. In markdown buffers they fall through to
+          -- table cell navigation (notes.md_table); elsewhere they do nothing.
+          ['<C-l>'] = cmp.mapping(function(fallback)
             if luasnip.expand_or_locally_jumpable() then
               luasnip.expand_or_jump()
+            elseif vim.b.md_table_attached then
+              fallback()
             end
           end, { 'i', 's' }),
-          ['<C-h>'] = cmp.mapping(function()
+          ['<C-h>'] = cmp.mapping(function(fallback)
             if luasnip.locally_jumpable(-1) then
               luasnip.jump(-1)
+            elseif vim.b.md_table_attached then
+              fallback()
             end
           end, { 'i', 's' }),
 
